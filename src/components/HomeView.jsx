@@ -1,5 +1,7 @@
-import { ArrowRight, BookOpen, FileText, ShieldCheck } from 'lucide-react'
-import { NOTES_PREVIEW, PYQS_PREVIEW, UPDATES_DATA } from '../data/mockData'
+import { ArrowRight, BookOpen, CalendarClock, FileText, ShieldCheck } from 'lucide-react'
+import { NOTES_PREVIEW, PYQS_PREVIEW } from '../data/mockData'
+import { UP_UPDATES } from '../data/upUpdates'
+import { getCategoryStyle, getStatusStyle } from '../utils/updateBadges'
 import QuickActionsGrid from './QuickActionsGrid'
 import SearchBar from './SearchBar'
 
@@ -14,12 +16,26 @@ export default function HomeView({
   onSearchChange,
   onSelectTab,
   onOpenUpdateCategory,
+  onOpenUpdateItem,
 }) {
   const trimmed = searchQuery.trim()
 
-  const filteredUpdates = UPDATES_DATA.filter((item) =>
-    matchesQuery([item.title, item.categoryLabel, item.source, item.summary, ...item.tags], trimmed)
+  const filteredUpdates = UP_UPDATES.filter((item) =>
+    matchesQuery(
+      [
+        item.title,
+        item.categoryLabel,
+        item.course,
+        item.status,
+        item.authority,
+        item.summary,
+        ...item.tags,
+      ],
+      trimmed
+    )
   )
+  const visibleUpdates = trimmed ? filteredUpdates : filteredUpdates.slice(0, 4)
+
   const filteredNotes = NOTES_PREVIEW.filter((item) =>
     matchesQuery([item.title, item.subject, item.program, item.semester], trimmed)
   )
@@ -38,10 +54,10 @@ export default function HomeView({
       {trimmed && totalMatches === 0 ? (
         <div className="app-surface rounded-2xl border p-6 text-center">
           <p className="text-sm font-medium text-[var(--text-primary)]">
-            No matching placeholder items for &ldquo;{trimmed}&rdquo;
+            No matching items found for &ldquo;{trimmed}&rdquo;
           </p>
           <p className="mt-1 text-xs text-[var(--text-secondary)]">
-            Full search across all notes, PYQs, and notices will be expanded in upcoming parts.
+            Try searching for CNET, Scholarship, B.Sc. Nursing, GNM, ANM, or ABVMU.
           </p>
           <button
             type="button"
@@ -54,7 +70,7 @@ export default function HomeView({
       ) : (
         <>
           {/* Latest Updates Preview */}
-          {filteredUpdates.length > 0 && (
+          {visibleUpdates.length > 0 && (
             <section aria-labelledby="latest-updates-heading">
               <div className="mb-3 flex items-center justify-between">
                 <h2
@@ -68,26 +84,39 @@ export default function HomeView({
                   onClick={() => onOpenUpdateCategory('all')}
                   className="inline-flex items-center gap-1 text-xs font-semibold text-[var(--accent-text)] hover:underline cursor-pointer"
                 >
-                  <span>View all</span>
+                  <span>View all ({UP_UPDATES.length})</span>
                   <ArrowRight className="h-3.5 w-3.5" />
                 </button>
               </div>
 
               <div className="grid gap-3 sm:grid-cols-2">
-                {filteredUpdates.map((item) => (
+                {visibleUpdates.map((item) => (
                   <button
                     key={item.id}
                     type="button"
-                    onClick={() => onOpenUpdateCategory(item.category)}
-                    className="app-surface flex flex-col justify-between rounded-2xl border p-4 text-left transition-colors hover:border-[var(--border-strong)] cursor-pointer"
+                    onClick={() => onOpenUpdateItem(item)}
+                    className="app-surface flex flex-col justify-between rounded-2xl border p-4 text-left transition-all hover:border-[var(--border-strong)] active:scale-[0.99] cursor-pointer"
                   >
                     <div>
-                      <div className="flex items-center justify-between gap-2">
-                        <span className="rounded-full bg-[var(--accent-soft)] px-2.5 py-0.5 text-[11px] font-semibold text-[var(--accent-text)]">
-                          {item.categoryLabel}
-                        </span>
-                        <span className="text-[11px] font-medium text-[var(--text-muted)]">
-                          {item.date}
+                      <div className="flex flex-wrap items-center justify-between gap-2">
+                        <div className="flex flex-wrap items-center gap-1.5">
+                          <span
+                            className={`rounded-full px-2.5 py-0.5 text-[11px] font-semibold ${getCategoryStyle(
+                              item.category
+                            )}`}
+                          >
+                            {item.categoryLabel}
+                          </span>
+                          <span className="rounded-full bg-[var(--bg-surface-muted)] px-2 py-0.5 text-[11px] font-medium text-[var(--text-secondary)]">
+                            {item.course}
+                          </span>
+                        </div>
+                        <span
+                          className={`rounded-full border px-2 py-0.5 text-[10px] font-semibold ${getStatusStyle(
+                            item.status
+                          )}`}
+                        >
+                          {item.status}
                         </span>
                       </div>
                       <h3 className="mt-2.5 text-sm font-semibold leading-snug text-[var(--text-primary)]">
@@ -98,8 +127,11 @@ export default function HomeView({
                       </p>
                     </div>
                     <div className="mt-3 flex items-center justify-between border-t border-[var(--border-subtle)] pt-2.5 text-[11px] text-[var(--text-muted)]">
-                      <span>{item.source}</span>
-                      <span className="font-medium text-[var(--accent-text)]">{item.status}</span>
+                      <span>{item.authority}</span>
+                      <span className="inline-flex items-center gap-1 font-medium text-[var(--text-secondary)]">
+                        <CalendarClock className="h-3 w-3" />
+                        <span>{item.lastDate}</span>
+                      </span>
                     </div>
                   </button>
                 ))}
@@ -110,7 +142,10 @@ export default function HomeView({
           {/* Notes & PYQs Quick Previews */}
           <div className="grid gap-4 md:grid-cols-2">
             {filteredNotes.length > 0 && (
-              <section aria-labelledby="featured-notes-heading" className="app-surface rounded-2xl border p-4">
+              <section
+                aria-labelledby="featured-notes-heading"
+                className="app-surface rounded-2xl border p-4"
+              >
                 <div className="mb-3 flex items-center justify-between">
                   <div className="flex items-center gap-2">
                     <BookOpen className="h-4 w-4 text-[var(--accent-text)]" />
@@ -152,7 +187,10 @@ export default function HomeView({
             )}
 
             {filteredPyqs.length > 0 && (
-              <section aria-labelledby="recent-pyqs-heading" className="app-surface rounded-2xl border p-4">
+              <section
+                aria-labelledby="recent-pyqs-heading"
+                className="app-surface rounded-2xl border p-4"
+              >
                 <div className="mb-3 flex items-center justify-between">
                   <div className="flex items-center gap-2">
                     <FileText className="h-4 w-4 text-[var(--accent-text)]" />

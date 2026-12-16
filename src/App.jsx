@@ -10,14 +10,26 @@ export default function App() {
   const [activeTab, setActiveTab] = useState('home')
   const [searchQuery, setSearchQuery] = useState('')
   const [updateCategory, setUpdateCategory] = useState('all')
+  const [selectedUpdate, setSelectedUpdate] = useState(null)
 
   function handleSelectTab(tabId) {
     setActiveTab(tabId)
+    if (tabId !== 'updates') {
+      setSelectedUpdate(null)
+    }
     window.scrollTo({ top: 0, behavior: 'smooth' })
   }
 
   function handleOpenUpdateCategory(category) {
     setUpdateCategory(category)
+    setSelectedUpdate(null)
+    setActiveTab('updates')
+    window.scrollTo({ top: 0, behavior: 'smooth' })
+  }
+
+  function handleOpenUpdateItem(item) {
+    setUpdateCategory(item.category)
+    setSelectedUpdate(item)
     setActiveTab('updates')
     window.scrollTo({ top: 0, behavior: 'smooth' })
   }
@@ -34,6 +46,7 @@ export default function App() {
               onSearchChange={setSearchQuery}
               onSelectTab={handleSelectTab}
               onOpenUpdateCategory={handleOpenUpdateCategory}
+              onOpenUpdateItem={handleOpenUpdateItem}
             />
           )}
 
@@ -45,6 +58,8 @@ export default function App() {
             <UpdatesView
               activeCategory={updateCategory}
               onSelectCategory={setUpdateCategory}
+              selectedUpdate={selectedUpdate}
+              onSelectUpdate={setSelectedUpdate}
             />
           )}
         </main>
