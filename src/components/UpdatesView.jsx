@@ -5,10 +5,10 @@ import {
   Calendar,
   ChevronRight,
   Clock,
-  Info,
 } from 'lucide-react'
 import { UPDATE_CATEGORIES, UP_UPDATES } from '../data/upUpdates'
 import { getCategoryStyle, getStatusStyle } from '../utils/updateBadges'
+import Toast from './Toast'
 import UpdateDetailModal from './UpdateDetailModal'
 
 export default function UpdatesView({
@@ -196,16 +196,7 @@ export default function UpdatesView({
       />
 
       {/* Toast Notification */}
-      {toastMessage && (
-        <div
-          role="status"
-          aria-live="polite"
-          className="fixed bottom-20 left-1/2 z-50 flex -translate-x-1/2 items-center gap-2 rounded-full border border-[var(--border-strong)] bg-[var(--bg-surface)] px-4 py-2.5 text-xs font-semibold text-[var(--text-primary)] shadow-lg md:bottom-6"
-        >
-          <Info className="h-4 w-4 shrink-0 text-[var(--accent-text)]" />
-          <span className="whitespace-nowrap">{toastMessage}</span>
-        </div>
-      )}
+      <Toast message={toastMessage} />
     </div>
   )
 }

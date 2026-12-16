@@ -1,5 +1,6 @@
 import { useState } from 'react'
 import { ThemeProvider } from './context/ThemeContext'
+import { useSavedItems } from './hooks/useSavedItems'
 import BottomNav from './components/BottomNav'
 import Header from './components/Header'
 import HomeView from './components/HomeView'
@@ -11,11 +12,17 @@ export default function App() {
   const [searchQuery, setSearchQuery] = useState('')
   const [updateCategory, setUpdateCategory] = useState('all')
   const [selectedUpdate, setSelectedUpdate] = useState(null)
+  const [selectedStudyItem, setSelectedStudyItem] = useState(null)
+
+  const { isSaved, toggleSaved } = useSavedItems()
 
   function handleSelectTab(tabId) {
     setActiveTab(tabId)
     if (tabId !== 'updates') {
       setSelectedUpdate(null)
+    }
+    if (tabId !== 'notes' && tabId !== 'pyqs') {
+      setSelectedStudyItem(null)
     }
     window.scrollTo({ top: 0, behavior: 'smooth' })
   }
@@ -23,6 +30,7 @@ export default function App() {
   function handleOpenUpdateCategory(category) {
     setUpdateCategory(category)
     setSelectedUpdate(null)
+    setSelectedStudyItem(null)
     setActiveTab('updates')
     window.scrollTo({ top: 0, behavior: 'smooth' })
   }
@@ -30,7 +38,15 @@ export default function App() {
   function handleOpenUpdateItem(item) {
     setUpdateCategory(item.category)
     setSelectedUpdate(item)
+    setSelectedStudyItem(null)
     setActiveTab('updates')
+    window.scrollTo({ top: 0, behavior: 'smooth' })
+  }
+
+  function handleOpenStudyItem(item) {
+    setSelectedUpdate(null)
+    setSelectedStudyItem(item)
+    setActiveTab(item.type === 'pyq' ? 'pyqs' : 'notes')
     window.scrollTo({ top: 0, behavior: 'smooth' })
   }
 
@@ -47,11 +63,18 @@ export default function App() {
               onSelectTab={handleSelectTab}
               onOpenUpdateCategory={handleOpenUpdateCategory}
               onOpenUpdateItem={handleOpenUpdateItem}
+              onOpenStudyItem={handleOpenStudyItem}
             />
           )}
 
           {(activeTab === 'notes' || activeTab === 'pyqs' || activeTab === 'lectures') && (
-            <ResourceTabView tabId={activeTab} />
+            <ResourceTabView
+              tabId={activeTab}
+              isSaved={isSaved}
+              onToggleSave={toggleSaved}
+              selectedStudyItem={selectedStudyItem}
+              onSelectStudyItem={setSelectedStudyItem}
+            />
           )}
 
           {activeTab === 'updates' && (
