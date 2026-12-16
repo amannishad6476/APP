@@ -1,0 +1,44 @@
+<!doctype html>
+<html lang="en" data-theme="light">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
+    <meta name="theme-color" content="#f8fafc" />
+    <meta
+      name="description"
+      content="UP Nursing Hub — Free Notes, PYQs, Counseling & Scholarship Updates for UP Nursing Students"
+    />
+    <title>UP Nursing Hub</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Plus+Jakarta+Sans:wght@600;700;800&display=swap"
+      rel="stylesheet"
+    />
+    <script>
+      (function () {
+        try {
+          var saved = localStorage.getItem('upnh-theme');
+          var theme = saved === 'light' || saved === 'dark' || saved === 'amoled'
+            ? saved
+            : window.matchMedia('(prefers-color-scheme: dark)').matches
+              ? 'dark'
+              : 'light';
+          document.documentElement.setAttribute('data-theme', theme);
+          var meta = document.querySelector('meta[name="theme-color"]');
+          if (meta) {
+            meta.setAttribute(
+              'content',
+              theme === 'amoled' ? '#000000' : theme === 'dark' ? '#0b1120' : '#f8fafc'
+            );
+          }
+        } catch (e) {}
+      })();
+    </script>
+    <script type="module" crossorigin src="/assets/index-Cm6Y_MFB.js"></script>
+    <link rel="stylesheet" crossorigin href="/assets/index-BdJesXn6.css">
+  </head>
+  <body class="antialiased selection:bg-teal-500/20 selection:text-teal-700">
+    <div id="root"></div>
+  </body>
+</html>
