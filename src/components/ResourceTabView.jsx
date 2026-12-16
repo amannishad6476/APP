@@ -5,11 +5,9 @@ import {
   BookOpen,
   FileText,
   Filter,
-  PlayCircle,
   RotateCcw,
   Sparkles,
 } from 'lucide-react'
-import { LECTURES_PREVIEW } from '../data/mockData'
 import {
   STUDY_COURSES,
   STUDY_ITEMS,
@@ -144,47 +142,6 @@ export default function ResourceTabView({
     setTermFilter('All')
     setSubjectFilter('All')
     setSavedOnly(false)
-  }
-
-  // Lectures tab remains a clean Part 1 placeholder until Lectures Part
-  if (tabId === 'lectures') {
-    return (
-      <div className="space-y-4">
-        <div>
-          <h2 className="font-display flex items-center gap-2 text-lg font-bold text-[var(--text-primary)]">
-            <PlayCircle className="h-4.5 w-4.5 text-[var(--accent-text)]" />
-            <span>Curated Video Lectures</span>
-          </h2>
-          <p className="mt-0.5 text-xs text-[var(--text-secondary)]">
-            Focused concept revisions &amp; UP CNET / semester exam playlists (placeholder data)
-          </p>
-        </div>
-
-        <div className="grid gap-3 sm:grid-cols-2 lg:grid-cols-3">
-          {LECTURES_PREVIEW.map((item) => (
-            <article
-              key={item.id}
-              className="app-surface flex flex-col justify-between rounded-2xl border p-4"
-            >
-              <div>
-                <p className="text-[11px] font-semibold text-[var(--accent-text)]">
-                  {item.subject} • {item.level}
-                </p>
-                <h3 className="mt-1.5 text-sm font-semibold leading-snug text-[var(--text-primary)]">
-                  {item.title}
-                </h3>
-              </div>
-              <div className="mt-4 flex items-center justify-between gap-2 border-t border-[var(--border-subtle)] pt-3 text-xs">
-                <span className="text-[var(--text-secondary)]">Ad-free study playlist</span>
-                <span className="rounded-lg bg-[var(--bg-surface-muted)] px-2 py-0.5 text-[11px] font-medium text-[var(--text-primary)]">
-                  {item.duration}
-                </span>
-              </div>
-            </article>
-          ))}
-        </div>
-      </div>
-    )
   }
 
   const isPyq = tabId === 'pyqs'

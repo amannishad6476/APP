@@ -26,6 +26,7 @@ export default function HomeView({
   onOpenUpdateCategory,
   onOpenUpdateItem,
   onOpenStudyItem,
+  onOpenAbout,
 }) {
   const trimmed = searchQuery.trim()
 
@@ -417,12 +418,21 @@ export default function HomeView({
         </>
       )}
 
-      {/* Clean Ad-Free Promise Banner */}
-      <footer className="app-surface-muted flex items-center justify-center gap-2 rounded-2xl border px-4 py-3 text-center text-xs text-[var(--text-secondary)]">
-        <ShieldCheck className="h-4 w-4 shrink-0 text-[var(--accent-text)]" />
-        <span>
-          UP Nursing Hub — 100% Free &amp; Ad-Free study hub for B.Sc. Nursing, GNM, ANM &amp; Post Basic students.
-        </span>
+      {/* Clean Ad-Free Promise & About/Share Footer */}
+      <footer className="app-surface-muted flex flex-wrap items-center justify-between gap-2 rounded-2xl border px-4 py-3 text-xs text-[var(--text-secondary)]">
+        <div className="flex items-center gap-2">
+          <ShieldCheck className="h-4 w-4 shrink-0 text-[var(--accent-text)]" />
+          <span>
+            UP Nursing Hub — 100% Free &amp; Ad-Free study hub for UP Nursing students.
+          </span>
+        </div>
+        <button
+          type="button"
+          onClick={onOpenAbout}
+          className="font-semibold text-[var(--accent-text)] hover:underline cursor-pointer"
+        >
+          About &amp; Share
+        </button>
       </footer>
     </div>
   )

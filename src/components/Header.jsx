@@ -4,6 +4,7 @@ import {
   FileText,
   Home,
   PlayCircle,
+  Share2,
 } from 'lucide-react'
 import { NAV_TABS } from '../data/mockData'
 import ThemeSwitcher from './ThemeSwitcher'
@@ -16,7 +17,7 @@ const TAB_ICONS = {
   lectures: PlayCircle,
 }
 
-export default function Header({ activeTab, onSelectTab }) {
+export default function Header({ activeTab, onSelectTab, onOpenAbout }) {
   return (
     <header className="sticky top-0 z-30 border-b border-[var(--border-subtle)] bg-[var(--bg-header)] backdrop-blur-md">
       <div className="mx-auto max-w-5xl px-4 py-3 sm:px-6">
@@ -59,7 +60,17 @@ export default function Header({ activeTab, onSelectTab }) {
             </div>
           </button>
 
-          <div className="pt-0.5">
+          <div className="flex shrink-0 items-center gap-1.5 pt-0.5">
+            <button
+              type="button"
+              onClick={onOpenAbout}
+              aria-label="About and Share App"
+              title="About & Share App"
+              className="inline-flex h-8 items-center gap-1.5 rounded-full border border-[var(--border-subtle)] bg-[var(--bg-surface-muted)] px-2.5 text-xs font-medium text-[var(--text-secondary)] transition-colors hover:border-[var(--border-strong)] hover:text-[var(--text-primary)] cursor-pointer"
+            >
+              <Share2 className="h-3.5 w-3.5 text-[var(--accent-text)]" />
+              <span className="hidden sm:inline">Share</span>
+            </button>
             <ThemeSwitcher />
           </div>
         </div>

@@ -36,27 +36,3 @@ export const QUICK_ACTIONS = [
     accent: 'amber',
   },
 ]
-
-export const LECTURES_PREVIEW = [
-  {
-    id: 'lec-1',
-    subject: 'Medical-Surgical Nursing',
-    title: 'Fluid, Electrolyte & Acid-Base Balance (Exam Focused)',
-    duration: '32 min',
-    level: 'B.Sc. / GNM',
-  },
-  {
-    id: 'lec-2',
-    subject: 'OBG & Midwifery',
-    title: 'Normal Labour Stages & Partograph Interpretation',
-    duration: '28 min',
-    level: 'Final Year',
-  },
-  {
-    id: 'lec-3',
-    subject: 'UP CNET Prep',
-    title: 'Nursing Aptitude Top 50 Expected Concepts',
-    duration: '25 min',
-    level: 'Entrance',
-  },
-]
